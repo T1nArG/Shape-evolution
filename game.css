@@ -1,0 +1,1 @@
+#gameScreen .inventoryGrid{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}#gameScreen .inventoryGrid button{width:auto;height:auto;min-height:48px}#gameScreen .inventoryGrid button{width:auto!important;height:auto!important}
