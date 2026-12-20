@@ -1,1 +1,1 @@
-document.write("<section id=\"store-premium\" class=\"storePanel\" hidden><h3>Premium · Vorschau</h3><div class=\"actions\"><button onclick=\"preview()\">Werbung entfernen · 4,99 €</button></div></section>");
+document.write("<section id=\"store-premium\" class=\"storePanel\" hidden><div class=\"actions\"><button onclick=\"preview()\">Werbung entfernen · 4,99 €</button></div></section>");
