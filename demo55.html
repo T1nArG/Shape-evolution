@@ -362,6 +362,7 @@ body.light #board{--empty:#415575;--well:#233657}
 #tasksMenu .missions button{padding:12px 0}
 #levelAwards{white-space:normal;color:var(--yellow);font-size:.85rem}
 @media(max-height:740px){#startScreen .homeContent{gap:7px}#startScreen h1 svg{max-height:12dvh}.homeActions .soft,.adventureLaunch,.togetherLaunch{min-height:42px}#startScreen nav button{min-height:48px}}
+.shopPreview{display:block;margin:10px 0 3px}.shopPreview>span{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:8px;border-radius:12px}.shopPreview i{aspect-ratio:1;width:100%}#shopKind,#shopFilter,#shopSort,#albumKind{width:100%;min-height:40px;border:1px solid var(--line);background:var(--base);color:var(--fg);border-radius:10px;padding:5px}#designFilters:not([hidden]){display:grid;gap:5px}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -422,9 +423,9 @@ body.light #board{--empty:#415575;--well:#233657}
 <button class="soft" onclick="openAlbum()"><svg aria-hidden="true" class="art palette"><use href="#palette"/></svg> Designs auswählen</button>
 <p class="hint" id="photoNote" role="status">Name und Bild bleiben in diesem Browser.</p>
 <button class="primary" id="saveProfile" onclick="saveProfile()">Speichern</button></dialog>
-<dialog id="album"><h2>Designs</h2><p id="activeDesign"></p><h3>Rekord-Designs · alle kostenlos</h3><div class="swatches" id="awards"></div><h3>Weitere Designs</h3><div class="swatches" id="regular"></div></dialog>
+<dialog id="album"><h2>Designs</h2><p id="activeDesign"></p><label for="albumKind">Designart</label><select id="albumKind" onchange="openAlbum()"><option value="block">Figuren</option><option value="background">Hintergründe</option></select><div id="albumNote" class="hint" role="status"></div><h3>Meine Designs</h3><div class="swatches" id="regular"></div><h3>Erfolgsdesigns</h3><div class="swatches" id="awards"></div><button class="soft" onclick="shopOpen($('albumKind').value)">Zum Designshop</button></dialog>
 <dialog id="turnDialog"><h2>Wechsel</h2><p id="turnNote"></p><div id="turnChoices"></div><button class="soft" onclick="closeTop()">Abbrechen</button></dialog>
-<dialog id="shop"><h2>Shop</h2><div class="record"><svg aria-hidden="true" class="art coin"><use href="#coin"/></svg> <span id="balance"></span> Münzen</div><button id="freeRotate" class="soft" onclick="offerVideo('rotate')">Demo-Werbung · 1× Drehen</button><div id="offers"></div><p class="hint" id="shopNote" role="status"></p><button class="soft" onclick="closeTop()">Fertig</button></dialog>
+<dialog id="shop"><h2>Shop</h2><div class="record"><svg aria-hidden="true" class="art coin"><use href="#coin"/></svg> <span id="balance"></span> Münzen</div><button id="freeRotate" class="soft" onclick="offerVideo('rotate')">Demo-Werbung · 1× Drehen</button><label for="shopKind">Shop-Bereich</label><select id="shopKind" onchange="shopDraw()"><option value="coins">Münzen</option><option value="tools">Fähigkeiten</option><option value="block">Figurendesigns</option><option value="background">Hintergründe</option><option value="premium">Premium</option><option value="special">Spezialangebote</option><option value="rewards">Belohnungen</option></select><div id="designFilters" hidden><label for="shopFilter">Seltenheit</label><select id="shopFilter" onchange="shopDraw()"><option value="all">Alle</option><option value="0">Normal</option><option value="1">Ungewöhnlich</option><option value="2">Selten</option><option value="3">Episch</option><option value="4">Legendär</option><option value="favorites">Favoriten</option></select><label for="shopSort">Sortieren</label><select id="shopSort" onchange="shopDraw()"><option value="asc">Preis aufsteigend</option><option value="desc">Preis absteigend</option><option value="name">Name</option></select></div><div id="offers"></div><p class="hint" id="shopNote" role="status"></p><button class="soft" onclick="closeTop()">Fertig</button></dialog>
 <dialog id="dailyGift"><svg aria-hidden="true" class="art gift"><use href="#gift"/></svg><h2>Tägliches Geschenk</h2><p id="streak"></p><p id="lastGift"></p><button id="claim" class="primary" onclick="claimGift()">Abholen</button><button id="double" class="soft" onclick="offerVideo('gift')">Demo-Werbung · Geschenk verdoppeln</button><button id="bonusStart" class="soft" onclick="bonusRound()">Bonus spielen · 20 Sek.</button></dialog>
 <dialog id="bonusGame"><h2>Bonus-Runde</h2><p>Fülle alle drei Reihen durch Antippen der freien Felder und gewinne 5 Münzen. Deine Hauptrunde bleibt erhalten.</p><div id="bonusBoard"></div><p id="bonusTime"></p><button class="soft" onclick="closeTop()">Schließen</button></dialog>
 <dialog id="taskDialog"><div id="taskArt"></div><h2 id="taskTitle"></h2><p id="taskDesc"></p><strong id="progressText"></strong><progress id="goalBar" aria-label="Fortschritt"></progress><p id="prize"></p><button class="primary" id="toGame" onclick="startPlay()">Spielen</button></dialog>
@@ -545,6 +546,41 @@ const milestoneNames=[['Polarlicht','#123349','#8bf4ed','✧'],['Vulkan','#42181
 const special={lagoon:250,orchid:1000,solar:2500,champion:5000};
 for(let i=0;i<milestoneNames.length;i++){const k='milestone'+i;themes[k]=milestoneNames[i].slice(0,3);special[k]=i<10?(i+1)*10000:(i-8)*100000}
 
+// Gemeinsamer Katalog für Shop, Album, Geschenk und Besitzprüfung.
+const rarityNames=['Normal','Ungewöhnlich','Selten','Episch','Legendär'];
+const rarityPrices=[500,1500,3000,7500,15000];
+const catalogKeys=['wood','ocean','flower','cactus','sunset','ice','emerald','ruby','marble','bamboo','lava','neon','pearl','aurora','coral','galaxy','space','diamond','obsidian','rainbow','royal','gold','robot','coffee','candy'];
+const designCatalog=Object.fromEntries(['block','background'].flatMap(kind=>catalogKeys.map((key,i)=>[kind+':'+key,{kind,key,name:themes[key][0],tier:Math.floor(i/5),price:rarityPrices[Math.floor(i/5)]}])));
+const coinPacks=[[1000,99],[3500,299],[6500,499],[14000,999],[30000,1999],[80000,4999]];
+const royalItems=['block:royal','background:royal'];
+function legacyDesignId(id){return /^(block|background):/.test(id)&&Object.hasOwn(themes,id.split(':')[1])&&id.split(':').length===2}
+function normalizeDesigns(a,theme){
+ const owned=new Set(['block:classic','background:classic']);
+ if(a.designVersion===1){
+  for(const id of Array.isArray(a.designOwned)?a.designOwned:[])if(typeof id==='string'&&legacyDesignId(id))owned.add(id)
+ }else{
+  const old=[theme,...(Array.isArray(a.owned)?a.owned:[]),...(Array.isArray(a.extras)?a.extras:[])];
+  for(const key of old)if(typeof key==='string'&&Object.hasOwn(themes,key)){owned.add('block:'+key);owned.add('background:'+key)}
+  if(a.champion){owned.add('block:champion');owned.add('background:champion')}
+  if(a.pro||old.some(key=>typeof key==='string'&&key.startsWith('pro-'))){owned.add('block:pro');owned.add('background:pro')}
+ }
+ const bg=a.designVersion===1?a.background:theme;
+ return {designVersion:1,legacyDesignIds:[...new Set([...(Array.isArray(a.legacyDesignIds)?a.legacyDesignIds:[]),...(Array.isArray(a.owned)?a.owned:[])].filter(id=>typeof id==='string'))],designOwned:[...owned],theme:owned.has('block:'+theme)?theme:'classic',background:owned.has('background:'+bg)?bg:'classic',designFavorites:[...new Set((Array.isArray(a.designFavorites)?a.designFavorites:[]).filter(id=>Object.hasOwn(designCatalog,id)))]}
+}
+function designOwned(data,id){return data.designOwned.includes(id)}
+function designQuote(data,id){
+ const ids=id==='royal-set'?royalItems:Object.hasOwn(designCatalog,id)?[id]:Object.hasOwn(premium,id)?['block:'+id,'background:'+id]:[];
+ if(!ids.length)return null;
+ const missing=ids.filter(x=>!designOwned(data,x));
+ const price=!missing.length?0:id==='royal-set'?Math.max(0,25000-(ids.length-missing.length)*15000):Object.hasOwn(premium,id)?premium[id]:designCatalog[id].price;
+ const deficit=Math.max(0,price-data.coins);
+ return {ids,missing,price,deficit,pack:deficit?coinPacks.find(([n])=>n>=deficit)||null:null}
+}
+function designPurchase(data,id){
+ const q=designQuote(data,id);
+ if(!q||!q.missing.length||q.deficit)return null;
+ return {...data,coins:data.coins-q.price,designOwned:[...new Set([...data.designOwned,...q.missing])],extras:Object.hasOwn(premium,id)?[...new Set([...data.extras,id])]:data.extras}
+}
 const costs={rotate:100,bomb:500,swap:200,undo:250,erase:350,wipe:1500};
 const items={rotate:'Drehen',bomb:'Bombe',swap:'Wechsel',undo:'Zurück',erase:'Blitz',wipe:'Spielfeld leeren'};
 const baseWeights={one:2,two:5,bar3:18,bar4:12,bar5:20,box:13,rect:10,big:5,corner:7,T:4,zig:4};
@@ -743,7 +779,7 @@ function normalize(raw,legacy,now=new Date()){
   const pro=owns.some(k=>k.startsWith('pro-'))||String(a.theme).startsWith('pro-')||!!a.pro;
   const theme=Object.hasOwn(themes,a.theme)?a.theme:pro&&String(a.theme).startsWith('pro-')?'pro':'classic';
   const data={classic:num(a.classic),adDay:String(a.adDay||""),adUses:num(a.adUses),version:56,vip:!!a.vip,ads:{rotate:a.ads?.rotate||'',gift:a.ads?.gift||''},extras:Array.isArray(a.extras)?a.extras.filter(k=>['prism52','sun52','polar52'].includes(k)):[],best:Math.max(num(a.best),num(run?.score),num(a.score)),run,
-    playerName:String(a.playerName||'').slice(0,24),theme,champion,pro,
+    playerName:String(a.playerName||'').slice(0,24),...normalizeDesigns(a,theme),champion,pro,
     coins:(a.coins==null?150:num(a.coins))+30*num(a.gifts?.peek),gifts:{peek:0,wipe:num(a.gifts?.wipe),erase:num(a.gifts?.erase),rotate:num(a.gifts?.rotate),bomb:num(a.gifts?.bomb),swap:num(a.gifts?.swap),undo:num(a.gifts?.undo)},
     light:!!a.light,sound:!!a.sound,vibration:!!a.vibration,music:!!a.music,effects:a.effects!==false,skyMotion:a.skyMotion!==false,adventure:adventureState(a.adventure),monthlyEvents:monthlyState(a.monthlyEvents),
     visitDate:String(a.visitDate||a.loginDate||""),visitCount:num(a.visitCount??a.loginCount),loginDate:String(a.loginDate||''),loginCount:num(a.loginCount),lastGift:String(a.lastGift||''),
@@ -765,7 +801,7 @@ function normalize(raw,legacy,now=new Date()){
   return data;
 }
 function expandMilestones(best){expandMilestoneDefs(best);for(const k of Object.keys(themes).filter(k=>k.startsWith('legend'))){const i=Math.floor(Number(k.slice(6))/100000)%milestoneNames.length;motifs[k]=milestoneNames[i][3];textures[k]=textures['milestone'+i]}}
-function unlocked(k){return true}
+function unlocked(k,kind='block'){return designOwned(s,kind+':'+k)||(Object.hasOwn(special,k)&&s.best>=special[k])}
 function award(tasks,gain,lines){
   let reward=0;
   for(const task of [tasks.day,tasks.week,tasks.month]){
@@ -997,7 +1033,7 @@ function load(){
       return data;
     }catch{continue}
   }
-  return normalize({coins:1000,gifts:{bomb:1,erase:1,swap:1}},false);
+  return normalize({coins:1000,gifts:{bomb:1,erase:1,swap:1},designVersion:1,designOwned:['block:wood']},false);
 }
 let mainState=null,activeAdventure=null;let s=load();
 
@@ -1068,12 +1104,12 @@ function tint(v,key=s.theme){
 }
 function applySkin(){
   document.body.classList.toggle('motion',s.effects&&s.skyMotion);
-  document.body.style.setProperty('--base',themes[s.theme][1]);
-  document.body.style.setProperty('--accent',themes[s.theme][2]);
+  document.body.style.setProperty('--base',themes[s.background][1]);
+  document.body.style.setProperty('--accent',themes[s.background][2]);
   document.querySelectorAll('.sky .float').forEach((node,i)=>node.style.setProperty('--ink',tint(colors[[4,1,2,3,5,0][i]])));
-  document.body.dataset.skin=s.theme;document.body.style.setProperty('--tile-art',artFor(s.theme));document.body.style.setProperty('--motif',JSON.stringify(motifs[s.theme]||''));
+  document.body.dataset.skin=s.background;document.body.style.setProperty('--tile-art',artFor(s.theme));document.body.style.setProperty('--motif',JSON.stringify(motifs[s.theme]||''));
   document.body.classList.toggle('light',s.light);
-  document.querySelector('meta[name="theme-color"]').content=s.light?'#e2edff':themes[s.theme][1];
+  document.querySelector('meta[name="theme-color"]').content=s.light?'#e2edff':themes[s.background][1];
 }
 function drawAvatar(id,url){
   const a=$(id);a.replaceChildren();
@@ -1087,7 +1123,7 @@ function player(){
 }
 function profileOpen(){
   pending=avatar;photoId++;$('file').value='';$('playerName').value=s.playerName;previewPhoto();
-  $('profileStats').innerHTML=[['Rekord',s.best],['Klassischer Rekord',s.classic],['Runden beendet',s.stats.rounds],['Linien gesamt',s.stats.lines],['Linien in einem Zug',s.stats.combo],['Ø Punkte',Math.round(s.stats.points/(s.stats.count||1))],['Beste Serie',s.stats.streak],['Perfekt!',s.stats.perfect],['Spielzeit · min',Math.floor(s.stats.seconds/60)],['Designs · Test',Object.keys(themes).length]].map(([k,n])=>'<span><b>'+fmt(n)+'</b>'+k+'</span>').join('');
+  $('profileStats').innerHTML=[['Rekord',s.best],['Klassischer Rekord',s.classic],['Runden beendet',s.stats.rounds],['Linien gesamt',s.stats.lines],['Linien in einem Zug',s.stats.combo],['Ø Punkte',Math.round(s.stats.points/(s.stats.count||1))],['Beste Serie',s.stats.streak],['Perfekt!',s.stats.perfect],['Spielzeit · min',Math.floor(s.stats.seconds/60)],['Designs im Besitz',s.designOwned.length]].map(([k,n])=>'<span><b>'+fmt(n)+'</b>'+k+'</span>').join('');
   show('profileDialog');profileRanks()
 }
 function previewPhoto(){drawAvatar('previewAvatar',pending);$('removeImg').hidden=!pending;$('saveProfile').disabled=false;txt('photoNote','Name und Bild bleiben in diesem Browser.')}
@@ -1110,61 +1146,96 @@ function saveProfile(){
   if(pending!==avatar&&!write(PHOTO,pending)){txt('photoNote','Bild konnte nicht gespeichert werden.');return}
   avatar=pending;s.playerName=$('playerName').value.trim();player();save();updateRanks();$('profileDialog').close();
 }
+function commitShop(next){
+ if(stale||mainState||!next)return false;
+ if(!write(KEY,JSON.stringify(next)))return false;
+ s=next;return true
+}
+function designTile(key,background=s.background){
+ const preview=document.createElement('span');
+ preview.style.background=themes[background][1];preview.style.setProperty('--tile-art',artFor(key));preview.style.setProperty('--motif',JSON.stringify(motifs[key]||''));
+ for(const v of skinColors(key)){const tile=document.createElement('i');tile.className='block';tile.style.setProperty('--ink',v);preview.append(tile)}
+ return preview
+}
+function activateDesign(kind,key){
+ if(!unlocked(key,kind)||mainState||stale)return false;
+ const id=kind+':'+key,field=kind==='block'?'theme':'background';
+ if(!commitShop({...s,[field]:key,designOwned:[...new Set([...s.designOwned,id])]}))return false;
+ resetFx();applySkin();if(s.run&&!$('gameScreen').hidden)render();return true
+}
 function openAlbum(){
-  expandMilestones(s.best);
-  txt('activeDesign','Aktiv · '+themes[s.theme][0]+' · Testmodus');
-  $('awards').replaceChildren();$('regular').replaceChildren();
-  for(const k of [...Object.keys(special),...Object.keys(themes).filter(key=>!special[key])]){
-    
-    if(premium[k]&&!s.extras.includes(k))continue;
-    const [name,base]=themes[k],b=document.createElement('button'),active=s.theme===k;
-    b.ariaLabel=name;b.disabled=!unlocked(k);b.setAttribute('aria-pressed',active);
-    b.innerHTML='<span style="background:'+base+';--tile-art:'+artFor(k)+';--motif:'+JSON.stringify(motifs[k]||'').replaceAll('"','&quot;')+'">'+skinColors(k).map(v=>'<i class="block" style="--ink:'+v+'"></i>').join('')+'</span>'+name+'<small>'+(active?'Aktiv':'Kostenlos')+'</small>';
-    b.onclick=()=>{if(!unlocked(k))return;s.theme=k;resetFx();applySkin();if(s.run&&!$('gameScreen').hidden)render();save();$('album').close();if($('settings').open)$('settings').close()};
-    $(special[k]?'awards':'regular').append(b);
-  }
-  show('album');
+ expandMilestones(s.best);
+ const kind=$('albumKind').value,active=kind==='block'?s.theme:s.background;
+ txt('activeDesign','Figuren: '+themes[s.theme][0]+' · Hintergrund: '+themes[s.background][0]);
+ txt('albumNote','');
+ $('awards').replaceChildren();$('regular').replaceChildren();
+ for(const k of Object.keys(themes)){
+  if(!unlocked(k,kind)&&!Object.hasOwn(special,k))continue;
+  const b=document.createElement('button'),label=document.createElement('small');
+  b.disabled=!unlocked(k,kind);b.setAttribute('aria-pressed',active===k);
+  label.textContent=active===k?'Aktiv':b.disabled?fmt(special[k])+' Punkte':'Im Besitz';
+  b.append(designTile(kind==='block'?k:s.theme,kind==='background'?k:s.background),themes[k][0],label);
+  b.onclick=()=>{if(activateDesign(kind,k))openAlbum();else txt('albumNote','Auswahl konnte nicht gespeichert werden.')};
+  $(Object.hasOwn(special,k)?'awards':'regular').append(b);
+ }
+ if(!$('album').open)show('album');
 }
 const demoOffers=false;
-function shopDraw(){
-  $('freeRotate').hidden=!demoOffers||s.ads.rotate===businessDay();
-  txt('balance',fmt(s.coins));$('offers').replaceChildren();
-  for(const [key,price] of Object.entries(costs)){
-    const row=document.createElement('div');row.className='row';
-    row.innerHTML=icon(key==='peek'?'help':['erase','wipe'].includes(key)?'bombIcon':key+'Icon')+'<span>'+items[key]+'<small>Bestand · '+s.gifts[key]+'</small></span><button>'+icon('coin')+price+'</button>';
-    const b=row.lastElementChild;b.ariaLabel=items[key]+' für '+price+' Münzen kaufen';
-    b.onclick=()=>{
-      if(s.coins<price){txt('shopNote','Dir fehlen '+(price-s.coins)+' Münzen.');return}
-      if(stale||mainState||!b.isConnected)return;
-      s.coins-=price;s.gifts[key]++;save();shopDraw();inventory();txt('shopNote',items[key]+' ist im Inventar.');
-    };$('offers').append(row);
-  }
-  const title=document.createElement('h3');title.textContent='Sammler-Designs';$('offers').append(title);
-  for(const [key,price] of Object.entries(premium)){
-    const owned=s.extras.includes(key),row=document.createElement('div');row.className='row';
-    row.innerHTML='<strong style="font-size:1.6rem;color:'+themes[key][2]+'">'+motifs[key]+'</strong><span>'+themes[key][0]+'</span><button>'+(owned?'Aktivieren':icon('coin')+fmt(price))+'</button>';
-    row.lastElementChild.onclick=()=>{
-      if(stale||mainState||!row.isConnected)return;
-      if(!s.extras.includes(key)){
-        if(s.coins<price){txt('shopNote','Dir fehlen '+fmt(price-s.coins)+' Münzen.');return}
-        if(!confirm(themes[key][0]+' für '+fmt(price)+' Spielmünzen freischalten?'))return;
-        s.coins-=price;s.extras.push(key)
-      }
-      s.theme=key;applySkin();if(s.run&&!$('gameScreen').hidden)render();save();shopDraw();txt('shopNote',themes[key][0]+' aktiv.');
-    };$('offers').append(row)
-  }
-  if(!demoOffers)return;
-  const vip=document.createElement('button');vip.className='soft';vip.textContent=(lang==='de'?'Premium · Goldglanz ✦ ':lang==='sq'?'Premium · Shkëlqim ✦ ':'Premium · Glow ✦ ')+(s.vip?'✓':'Demo');
-  vip.onclick=()=>{s.vip=!s.vip;document.body.classList.toggle('vip',s.vip);save();shopDraw();txt('shopNote','Premium · ✦ '+(s.vip?'✓':'–')+' · Demo')};$('offers').append(vip);
-  const packs=document.createElement('section');packs.innerHTML='<h3>Münzpakete · Demo</h3>';
-  for(const [n,price] of [[100,'0,99'],[550,'4,99'],[1200,'9,99'],[2600,'19,99'],[7000,'49,99']]){
-    const row=document.createElement('div');row.className='row';row.innerHTML=icon('coin')+'<span>'+(n?fmt(n)+' Münzen':'Werbung entfernen')+'</span><button>'+price+' €</button>';
-    row.lastElementChild.onclick=()=>txt('shopNote','Testmodus · '+(n?fmt(n)+' Münzen':'Werbung entfernen')+' für '+price+' €. Kein echter Kauf.');
-    packs.append(row);
-  }
-  $('offers').append(packs);
+function formatEuro(cents){return (cents/100).toFixed(2).replace('.',',')+' €'}
+function shopMessage(q){
+ return q.deficit?'Dir fehlen '+fmt(q.deficit)+' Münzen.'+(q.pack?' Passendes Paket: '+fmt(q.pack[0])+' für '+formatEuro(q.pack[1])+' (noch nicht kaufbar).':'')+' Du kannst auch weiterspielen und Münzen sammeln.':'';
 }
-function shopOpen(){shopDraw();txt('shopNote','Drehen ändert eine Figur. Wähle beim Wechsel eine Figur.');show('shop')}
+function shopRow(title,desc,action,fn){
+ const row=document.createElement('div');row.className='row';const info=document.createElement('span'),detail=document.createElement('small'),b=document.createElement('button');
+ info.textContent=title;detail.textContent=desc;info.append(detail);b.textContent=action;row.append(info,b);
+ b.onclick=()=>{if(b.isConnected&&!stale&&!mainState)fn(b)};
+ $('offers').append(row);return row
+}
+function buyDesign(id,title){
+ const q=designQuote(s,id);if(!q||!q.missing.length)return;
+ if(q.deficit){txt('shopNote',shopMessage(q));return}
+ if(!confirm(title+' für '+fmt(q.price)+' Spielmünzen freischalten?'))return;
+ const next=designPurchase(s,id);
+ if(!commitShop(next)){txt('shopNote','Kauf nicht gespeichert. Kein Guthaben abgebucht.');return}
+ shopDraw();txt('shopNote',title+' freigeschaltet. Im Album auswählen.');
+}
+function shopDraw(){
+ const kind=$('shopKind').value;
+ $('freeRotate').hidden=true;txt('balance',fmt(s.coins));$('offers').replaceChildren();
+ $('designFilters').hidden=!['block','background'].includes(kind);
+ if(kind==='tools'){
+  for(const [key,price] of Object.entries(costs)){
+   shopRow(items[key],'Bestand: '+s.gifts[key],fmt(price)+' Münzen',()=>{
+    if(s.coins<price){txt('shopNote',shopMessage({deficit:price-s.coins,pack:coinPacks.find(([n])=>n>=price-s.coins)}));return}
+    if(!confirm(items[key]+' für '+fmt(price)+' Münzen kaufen?'))return;
+    if(!commitShop({...s,coins:s.coins-price,gifts:{...s.gifts,[key]:s.gifts[key]+1}})){txt('shopNote','Kauf nicht gespeichert.');return}
+    shopDraw();inventory();txt('shopNote',items[key]+' ist im Inventar.');
+   })
+  }
+ }else if(['block','background'].includes(kind)){
+  const filter=$('shopFilter').value,sort=$('shopSort').value;
+  const entries=Object.entries(designCatalog).filter(([id,d])=>d.kind===kind&&(filter==='all'||filter==='favorites'&&s.designFavorites.includes(id)||String(d.tier)===filter));
+  entries.sort((a,b)=>sort==='name'?a[1].name.localeCompare(b[1].name,'de'):sort==='desc'?b[1].price-a[1].price:a[1].price-b[1].price);
+  for(const [id,d] of entries){
+   const owned=designOwned(s,id),active=(kind==='block'?s.theme:s.background)===d.key;
+   const row=shopRow(d.name,rarityNames[d.tier],owned?(active?'Aktiv':'Aktivieren'):fmt(d.price)+' Münzen',()=>{if(owned){if(activateDesign(kind,d.key)){shopDraw();txt('shopNote',d.name+' aktiviert.')}else txt('shopNote','Auswahl konnte nicht gespeichert werden.')}else buyDesign(id,d.name)});
+   const visual=document.createElement('div');visual.className='shopPreview swatches';visual.append(designTile(kind==='block'?d.key:s.theme,kind==='background'?d.key:s.background));row.before(visual);
+   const fav=document.createElement('button');fav.textContent=s.designFavorites.includes(id)?'♥':'♡';fav.ariaLabel='Favorit: '+d.name;fav.setAttribute('aria-pressed',s.designFavorites.includes(id));
+   fav.onclick=()=>{const favorites=s.designFavorites.includes(id)?s.designFavorites.filter(x=>x!==id):[...s.designFavorites,id];if(commitShop({...s,designFavorites:favorites}))shopDraw()};row.append(fav)
+  }
+  if(!entries.length)txt('shopNote','Keine passenden Designs.');
+ }else if(kind==='special'){
+  const q=designQuote(s,'royal-set');shopRow('Royal Gold · Kollektion','Figuren und Hintergrund · einzeln 30.000 Münzen',q.missing.length?fmt(q.price)+' Münzen':'Im Besitz',()=>buyDesign('royal-set','Royal Gold'));
+  for(const key of Object.keys(premium)){const q=designQuote(s,key);shopRow(themes[key][0],'Älteres Sammlerdesign',q.missing.length?fmt(q.price)+' Münzen':'Im Besitz',()=>buyDesign(key,themes[key][0]))}
+ }else if(kind==='coins'){
+  for(const [n,cents] of coinPacks){const row=shopRow(fmt(n)+' Münzen','Echtgeldkauf nicht verfügbar',formatEuro(cents),()=>{});row.lastElementChild.disabled=true}
+ }else if(kind==='premium'){
+  txt('shopNote','Premium und Echtgeldangebote werden erst nach Zahlungs- und Serverfreigabe aktiviert.');
+ }else if(kind==='rewards'){
+  shopRow('Tagesgeschenk','Kostenlose Belohnung','Öffnen',()=>giftOpen());shopRow('Aufgaben','Münzen erspielen','Öffnen',()=>openTasks())
+ }
+}
+function shopOpen(kind='tools'){if(mainState||stale)return;$('shopKind').value=kind;txt('shopNote','');shopDraw();show('shop')}
 function taskOpen(k){
   refreshTasks(s);const t=s[k],day=k==='day';
   $('taskArt').innerHTML=icon(day?'dayIcon':'moon');txt('taskTitle',day?'Tagesaufgabe':k==='week'?'Wochen-Challenge':'Monats-Challenge');
