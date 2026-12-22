@@ -346,6 +346,7 @@ body.light #board{--empty:#415575;--well:#233657}
 .vip .gameLogo,.vip #profile{filter:drop-shadow(0 0 6px #ffce56aa)}
 #card55{width:100%;border-radius:18px}
 #board button.target{outline:2px solid #ffd773;outline-offset:-2px}
+ .adventureLaunch b{margin-left:auto;color:var(--yellow);font-size:.85rem}.levelGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:35dvh;overflow:auto;padding:6px}.levelGrid button{min-height:50px;background:var(--glass);border:1px solid var(--line);display:grid;place-content:center;gap:3px}.levelGrid button:disabled{opacity:.4}.levelGrid small{font-size:.68rem;color:var(--yellow)}.levelGrid h3{grid-column:1/-1;margin:12px 0 4px}.adventureLaunch{min-height:45px}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -375,13 +376,13 @@ body.light #board{--empty:#415575;--well:#233657}
 <header><button id="profile" onclick="profileOpen()"><span id="avatar" class="avatar"></span><span id="username">Profil</span></button>
 <div class="tools"><button class="icon" aria-label="Spielregeln" onclick="show('rules')"><svg aria-hidden="true" class="art help"><use href="#help"/></svg></button><button class="icon" aria-label="Einstellungen" onclick="show('settings')"><svg aria-hidden="true" class="art gear"><use href="#gear"/></svg></button></div></header>
 <div class="homeContent">
-<h1 aria-label="Shape Evolution"><svg viewBox="0 0 390 177" aria-hidden="true"><defs><g id="SHAPE" fill-rule="evenodd" stroke-linejoin="round"><path transform="translate(0 0)" d="M48 1H15Q1 1 1 15V24Q1 35 14 36L31 38V45H1V59H35Q49 59 49 45V35Q49 24 36 23L19 21V15H48Z"/><path transform="translate(55 0)" d="M1 1H19V22H32V1H50V59H32V37H19V59H1Z"/><path transform="translate(111 0)" d="M0 59L13 1H41L54 59H35L33 49H21L19 59ZM22 36H32L27 13Z"/><path transform="translate(170 0)" d="M1 59V1H34Q50 1 50 16V27Q50 41 34 41H19V59ZM19 15V28H28Q32 28 32 24V19Q32 15 28 15Z"/><path transform="translate(225 0)" d="M1 1H48V15H19V23H44V36H19V45H48V59H1Z"/></g><g id="EVOLUTION" fill-rule="evenodd" stroke-linejoin="round"><path transform="translate(0 0)" d="M1 1H48V15H19V23H44V36H19V45H48V59H1Z"/><path transform="translate(55 0)" d="M0 1H19L27 42L35 1H54L40 59H14Z"/><path transform="translate(114 0)" d="M18 1H34Q51 1 51 18V42Q51 59 34 59H18Q1 59 1 42V18Q1 1 18 1ZM19 19V41Q19 45 23 45H29Q33 45 33 41V19Q33 15 29 15H23Q19 15 19 19Z"/><path transform="translate(171 0)" d="M1 1H19V44H46V59H1Z"/><path transform="translate(223 0)" d="M1 1H19V41Q19 45 23 45H29Q33 45 33 41V1H51V42Q51 59 34 59H18Q1 59 1 42V1Z"/><path transform="translate(280 0)" d="M0 1H50V16H34V59H16V16H0Z"/><path transform="translate(335 0)" d="M1 1H20V59H1Z"/><path transform="translate(361 0)" d="M18 1H34Q51 1 51 18V42Q51 59 34 59H18Q1 59 1 42V18Q1 1 18 1ZM19 19V41Q19 45 23 45H29Q33 45 33 41V19Q33 15 29 15H23Q19 15 19 19Z"/><path transform="translate(418 0)" d="M1 1H19L35 30V1H52V59H34L18 30V59H1Z"/></g></defs><g transform="translate(52 27) skewX(-10) scale(1.13 1.16)"><use href="#SHAPE" y="7" fill="#132756" stroke="#132756" stroke-width="9"/><use href="#SHAPE" y="5" fill="#358ad7" stroke="#358ad7" stroke-width="3"/><use href="#SHAPE" y="0" fill="url(#ice)" stroke="url(#ice)" stroke-width="1.8"/></g><g transform="translate(60 112) skewX(-10) scale(0.644 0.695)"><use href="#EVOLUTION" y="7" fill="#341e48" stroke="#341e48" stroke-width="9"/><use href="#EVOLUTION" y="5" fill="#d56b19" stroke="#d56b19" stroke-width="3"/><use href="#EVOLUTION" y="0" fill="url(#sun)" stroke="url(#sun)" stroke-width="1.8"/></g><path transform="translate(26 95) scale(1)" fill="#ffefac" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/><path transform="translate(362 31) scale(0.7)" fill="#ffefac" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/><path transform="translate(322 154) scale(0.6)" fill="#ffefac" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/><path transform="translate(101 14) scale(0.5)" fill="#ffefac" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/><path transform="translate(349 77) scale(1.25)" fill="#ffefac" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/><path transform="translate(38 137) scale(0.55)" fill="#ffefac" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/></svg></h1>
+<h1 aria-label="ShapeX"><svg viewBox="0 0 390 115" aria-hidden="true"><defs><g id="SHAPE" fill-rule="evenodd" stroke-linejoin="round"><path transform="translate(0 0)" d="M48 1H15Q1 1 1 15V24Q1 35 14 36L31 38V45H1V59H35Q49 59 49 45V35Q49 24 36 23L19 21V15H48Z"/><path transform="translate(55 0)" d="M1 1H19V22H32V1H50V59H32V37H19V59H1Z"/><path transform="translate(111 0)" d="M0 59L13 1H41L54 59H35L33 49H21L19 59ZM22 36H32L27 13Z"/><path transform="translate(221 0) scale(-1 1)" d="M1 59V1H34Q50 1 50 16V27Q50 41 34 41H19V59ZM19 15V28H28Q32 28 32 24V19Q32 15 28 15Z"/><path transform="translate(225 0)" d="M1 1H48V15H19V23H44V36H19V45H48V59H1Z"/></g><linearGradient id="energyX" x2="1" y2="1"><stop stop-color="#edffff"/><stop offset=".48" stop-color="#5deaff"/><stop offset="1" stop-color="#5864ff"/></linearGradient><g id="shapexMark"><use href="#SHAPE" fill="url(#ice)" stroke="#a9daff" stroke-width="1.6"/><path transform="translate(286 0)" d="M0 1H22L34 21 49 1H71L47 30 71 59H48L34 39 20 59H0L23 30Z" fill="url(#energyX)" stroke="#b7f6ff" stroke-width="1.6" stroke-linejoin="round"/></g></defs><g transform="translate(17 25) skewX(-8)"><use href="#shapexMark" y="6" opacity=".75"/><use href="#shapexMark"/></g></svg></h1>
 <button class="record rankOpen" onclick="openRanks()" aria-label="Rangliste und Rekord"><svg aria-hidden="true" class="art cup"><use href="#cup"/></svg> Rekord <b id="homeBest">0</b><span>Rangliste</span></button>
 <p hidden id="challengeGoal"></p><div class="launch">
 <button class="primary" id="playBtn" onclick="startPlay()"><svg aria-hidden="true" class="art play"><use href="#play"/></svg><span id="startLabel">Neues Spiel</span><small id="savedScore" hidden></small></button>
 <button class="new" id="newBtn" onclick="newGame()" hidden>Neues Spiel</button>
 </div>
-<button id="leagueBtn" onclick="hub()"><svg class="art cup"><use href="#cup"/></svg><span>Wettbewerbe &amp; Erfolge</span><strong>›</strong></button><div class="missions">
+<button class="soft adventureLaunch" onclick="openAdventure()"><svg class="art"><use href="#cup"/></svg><span>Abenteuer</span><b id="adventureCount"></b></button><button id="leagueBtn" onclick="hub()"><svg class="art cup"><use href="#cup"/></svg><span>Wettbewerbe &amp; Erfolge</span><strong>›</strong></button><div class="missions">
 <button onclick="taskOpen('day')" id="today"><svg aria-hidden="true" class="art dayIcon"><use href="#dayIcon"/></svg><span class="task"><span>Tagesaufgabe <b id="dayCount"></b></span><progress id="dayBar" aria-label="Tagesaufgabe"></progress></span></button>
 <button onclick="taskOpen('week')" id="weekly"><svg aria-hidden="true" class="art cup"><use href="#cup"/></svg><span class="task"><span>Wochen-Challenge <b id="weekCount"></b></span><progress id="weekBar" aria-label="Wochen-Challenge"></progress></span></button>
 <button onclick="taskOpen('month')" id="monthly"><svg aria-hidden="true" class="art moon"><use href="#moon"/></svg><span class="task"><span>Monats-Challenge <b id="monthCount"></b></span><progress id="monthBar" aria-label="Monats-Challenge"></progress></span></button>
@@ -389,7 +390,7 @@ body.light #board{--empty:#415575;--well:#233657}
 <nav><button onclick="openAlbum()"><svg aria-hidden="true" class="art palette"><use href="#palette"/></svg>Designs</button><button onclick="shopOpen()"><svg aria-hidden="true" class="art bag"><use href="#bag"/></svg>Shop</button><button id="giftBtn" onclick="giftOpen()"><svg aria-hidden="true" class="art gift"><use href="#gift"/></svg>Geschenk <b id="giftCount">0</b></button></nav>
 </div></section>
 <main id="gameScreen" class="screen" hidden>
-<header><button class="icon" aria-label="Hauptmenü" onclick="showHome()"><svg aria-hidden="true" class="art home"><use href="#home"/></svg></button><svg class="gameLogo" viewBox="0 0 390 177" aria-label="Shape Evolution"><g transform="translate(52 27) skewX(-10) scale(1.13 1.16)"><use href="#SHAPE" fill="url(#ice)" stroke="url(#ice)" stroke-width="1.8"/></g><g transform="translate(60 112) skewX(-10) scale(.644 .695)"><use href="#EVOLUTION" fill="url(#sun)" stroke="url(#sun)" stroke-width="1.8"/></g></svg><div class="tools"><button class="icon" onclick="shopOpen()" aria-label="Shop"><svg aria-hidden="true" class="art bag"><use href="#bag"/></svg></button><button class="icon" aria-label="Einstellungen" onclick="show('settings')"><svg aria-hidden="true" class="art gear"><use href="#gear"/></svg></button></div></header>
+<header><button class="icon" aria-label="Hauptmenü" onclick="showHome()"><svg aria-hidden="true" class="art home"><use href="#home"/></svg></button><svg class="gameLogo" viewBox="0 0 390 115" aria-label="ShapeX"><g transform="translate(17 25) skewX(-8)"><use href="#shapexMark"/></g></svg><div class="tools"><button class="icon" onclick="shopOpen()" aria-label="Shop"><svg aria-hidden="true" class="art bag"><use href="#bag"/></svg></button><button class="icon" aria-label="Einstellungen" onclick="show('settings')"><svg aria-hidden="true" class="art gear"><use href="#gear"/></svg></button></div></header>
 <div id="stats"><div id="pointsPanel"><span id="scoreCaption">Punkte<small id="boost47" style="color:var(--yellow)"></small></span><output id="scoreGain" aria-hidden="true"></output><b id="score">0</b><small id="evolution"></small></div><div><span><svg aria-hidden="true" class="art cup"><use href="#cup"/></svg> Rekord</span><b id="best">0</b></div></div>
 <div id="arena"><div id="orbit" aria-hidden="true"></div><div id="board" role="group" aria-label="Spielfeld"></div></div>
 <div id="msg" role="status"></div>
@@ -397,7 +398,7 @@ body.light #board{--empty:#415575;--well:#233657}
 <div id="eventMeter"><strong id="eventTitle"></strong><b id="medals"></b><span id="eventLeft"></span><progress id="eventProgress" aria-label="Turnierfortschritt"></progress></div><div id="inventory"><button onclick="openRotate()"><svg aria-hidden="true" class="art rotateIcon"><use href="#rotateIcon"/></svg><span>Drehen <b id="rotate"></b></span></button><button onclick="ability('bomb')"><svg aria-hidden="true" class="art bombIcon"><use href="#bombIcon"/></svg><span>Bombe <b id="bomb"></b></span></button><button onclick="ability('swap')"><svg aria-hidden="true" class="art swapIcon"><use href="#swapIcon"/></svg><span>Wechsel <b id="swap"></b></span></button><button onclick="ability('undo')"><svg aria-hidden="true" class="art undoIcon"><use href="#undoIcon"/></svg><span>Zurück <b id="undo"></b></span></button><button onclick="extraMenu()"><strong style="font-size:1.6rem">•••</strong><span>Mehr</span></button></div>
 <div id="bombTools" hidden><button class="soft" onclick="cancelBomb()">Abbrechen</button><button class="primary" id="fire" onclick="fireBomb()">Zünden</button></div>
 </main>
-<dialog id="cardDialog"><canvas width="960" height="630" id="card55"></canvas><button class="primary" id="cardSend">Punktzahl teilen</button><a id="cardSave" class="soft" download="Shape-Evolution.png">PNG ↓</a></dialog><dialog id="result"><svg aria-hidden="true" class="art cup"><use href="#cup"/></svg><h2 id="resultTitle">Runde beendet</h2><strong class="big" id="total"></strong><p id="summary"></p><p class="hint" id="challengeResult" hidden></p><button class="primary" onclick="endRound(true)">Nochmal spielen</button><button class="soft" onclick="endRound(false)">Hauptmenü</button><button class="soft rescue" id="rescueBtn" onclick="openRescue()">Demo-Video · Feld leeren und Punkte behalten</button><p class="hint" id="rescueHint"></p><button id="retryUndo" class="soft" onclick="retryLast()" hidden>Zurück</button><button id="sendScore" class="soft" onclick="shareChallenge(s.run.score)">Punktzahl teilen</button></dialog>
+<dialog id="cardDialog"><canvas width="960" height="630" id="card55"></canvas><button class="primary" id="cardSend">Punktzahl teilen</button><a id="cardSave" class="soft" download="ShapeX.png">PNG ↓</a></dialog><dialog id="result"><svg aria-hidden="true" class="art cup"><use href="#cup"/></svg><h2 id="resultTitle">Runde beendet</h2><strong class="big" id="total"></strong><p id="summary"></p><p class="hint" id="challengeResult" hidden></p><button class="primary" onclick="endRound(true)">Nochmal spielen</button><button class="soft" onclick="endRound(false)">Hauptmenü</button><button class="soft rescue" id="rescueBtn" onclick="openRescue()">Demo-Video · Feld leeren und Punkte behalten</button><p class="hint" id="rescueHint"></p><button id="retryUndo" class="soft" onclick="retryLast()" hidden>Zurück</button><button id="sendScore" class="soft" onclick="shareChallenge(s.run.score)">Punktzahl teilen</button></dialog>
 <dialog id="rescueAd"><h2>Werbung · Testmodus</h2><p>Test ohne echtes Video. Du erhältst ein leeres Feld und drei neue Figuren. Deine Punkte bleiben erhalten. Abbrechen verbraucht keine Rettung.</p><button class="primary" onclick="completeRescue()">Demo abschließen</button><button class="soft" onclick="$('rescueAd').close()">Abbrechen</button></dialog>
 <dialog id="confirmNew"><h2>Neue Runde starten?</h2><p id="warning"></p><button class="primary" onclick="startPlay()">Fortsetzen</button><button class="soft" onclick="replaceRun()">Runde beenden und neu starten</button></dialog>
 <dialog id="profileDialog"><h2>Dein Profil</h2>
@@ -428,6 +429,8 @@ body.light #board{--empty:#415575;--well:#233657}
 <button class="soft" onclick="openCountry()" id="rankSettings">Meine Region wählen</button>
 </dialog>
 
+<dialog id="adventureMenu"><h2>Abenteuer</h2><p id="adventureSummary"></p><button class="primary" id="adventureContinue"></button><div id="adventureLevels" class="levelGrid"></div><button class="soft" onclick="closeTop()">Schließen</button></dialog>
+<dialog id="adventureEnd"><h2 id="adventureTitle"></h2><strong class="big" id="adventureStars"></strong><p id="adventureResult"></p><button class="primary" id="adventureNext"></button><button class="soft" onclick="exitEvent();openAdventure()">Levelübersicht</button></dialog>
 <dialog id="hub"><h2>Wettbewerbe</h2><p>Alle starten mit denselben Figuren. Sammle möglichst viele Punkte, bevor die Züge ausgehen oder das Feld voll ist.</p>
 <section class="challenge"><small>☀ <span>Tagessprint</span> · 30 <span>Züge</span></small><b id="bestD"></b><button id="eventD" class="primary" onclick="startEvent('D')"></button><button id="uploadD" class="soft" onclick="askPost('D')">Tagesbestwert einreichen</button></section>
 <section class="challenge week"><small>♛ <span>Wochenturnier</span> · 60 <span>Züge</span></small><b id="bestW"></b><button id="eventW" class="primary" onclick="startEvent('W')"></button><button id="uploadW" class="soft" onclick="askPost('W')">Wochenbestwert einreichen</button></section>
@@ -724,7 +727,7 @@ function normalize(raw,legacy,now=new Date()){
   const data={classic:num(a.classic),adDay:String(a.adDay||""),adUses:num(a.adUses),version:56,vip:!!a.vip,ads:{rotate:a.ads?.rotate||'',gift:a.ads?.gift||''},extras:Array.isArray(a.extras)?a.extras.filter(k=>['prism52','sun52','polar52'].includes(k)):[],best:Math.max(num(a.best),num(run?.score),num(a.score)),run,
     playerName:String(a.playerName||'').slice(0,24),theme,champion,pro,
     coins:(a.coins==null?150:num(a.coins))+30*num(a.gifts?.peek),gifts:{peek:0,wipe:num(a.gifts?.wipe),erase:num(a.gifts?.erase),rotate:num(a.gifts?.rotate),bomb:num(a.gifts?.bomb),swap:num(a.gifts?.swap),undo:num(a.gifts?.undo)},
-    light:!!a.light,sound:!!a.sound,vibration:!!a.vibration,music:!!a.music,effects:true,skyMotion:true,
+    light:!!a.light,sound:!!a.sound,vibration:!!a.vibration,music:!!a.music,effects:a.effects!==false,skyMotion:a.skyMotion!==false,adventure:adventureState(a.adventure),
     visitDate:String(a.visitDate||a.loginDate||""),visitCount:num(a.visitCount??a.loginCount),loginDate:String(a.loginDate||''),loginCount:num(a.loginCount),lastGift:String(a.lastGift||''),
     stats:{perfect:num(a.stats?.perfect),streak:num(a.stats?.streak),points:num(a.stats?.points),count:num(a.stats?.count),seconds:num(a.stats?.seconds),rounds:num(a.stats?.rounds),lines:num(a.stats?.lines),combo:num(a.stats?.combo),moves:num(a.stats?.moves)},
     bonusDate:String(a.bonusDate||""),day:legacy?null:a.day,week:legacy?null:a.week,month:legacy?null:a.month};
@@ -856,6 +859,92 @@ function eventStep(data,i,y,x){
  if(r.moves>=r.limit)r.selected=-1;
  m.end=r.selected<0;return m
 }
+// BEGIN GENERATED LEVEL MODULE
+const levelModule=(()=>{
+// Interner Levelbau. Nutzt dieselbe Feld- und Figurenlogik wie der Spielkern.
+// Der Kalenderschlüssel muss beim Onlineeinsatz vom Server kommen.
+const bands=[25,100,200,300,400,475,500]
+const prizes=new Map([[25,25],[50,50],[100,100],[200,200],[300,300],[400,400],[500,500]])
+function configure({seeded,rectangle,colors}){
+ return function puzzle(n,month=''){
+  if(!Number.isInteger(n)||n<1||n>(month?50:500)||typeof month!=='string'||(month&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)))throw RangeError('Level oder Monat ungültig')
+  const level=month?n*10:n,stage=bands.findIndex(max=>level<=max)
+  const random=seeded((month||'A')+'/'+n),board=Array.from({length:8},()=>Array(8).fill(null)),deck=[],solution=[]
+  const count=stage+1,horizontal=random()<.5,rows=[0,1,2,3,4,5,6,7]
+  // Die Vorlage lässt eine Zeile oder Spalte als Puffer frei.
+  for(let line=0;line<count;line++){
+   const y=rows.splice(Math.floor(random()*rows.length),1)[0]
+   const gap=1+Math.floor(random()*2),first=1+Math.floor(random()*(6-gap))
+   let start=Math.floor(random()*(gap+1))
+   for(let i=0;i<8;i++)if(i<start||i>=start+8-gap){
+    const [r,c]=horizontal?[y,i]:[i,y];board[r][c]=colors[i%colors.length]
+   }
+   for(const size of [first,8-gap-first]){
+    solution.push(horizontal?[y,start]:[start,y])
+    deck.push({cells:rectangle(horizontal?1:size,horizontal?size:1),color:colors[deck.length%colors.length]})
+    start+=size
+   }
+  }
+  const limit=deck.length+2
+  while(deck.length<limit+3)deck.push({cells:rectangle(2,2),color:colors[deck.length%colors.length]})
+  return {board,deck,solution,stage,count,limit,n,month}
+ }
+}
+function complete(progress,level,lines,moves){
+ const {n,limit,count,month}=level
+ if(!Number.isInteger(lines)||!Number.isInteger(moves)||moves<1||moves>limit||lines<count)return progress
+ const key=month||'adventure',prev=progress[key]||{open:1,stars:{},awards:[]}
+ if(n>prev.open)return progress
+ const stars={...prev.stars,[n]:Math.max(prev.stars[n]||0,Math.min(3,1+limit-moves))}
+ const awards=prev.awards.slice()
+ let coins=0
+ if(!prev.stars[n]){
+  if(month){
+   const badge=({10:'Fortschritt',25:'Silber',40:'Gold',50:'Monthly Edition '+month})[n]
+   if(badge)awards.push(badge)
+   if(n===50)coins=100
+  }else{
+   coins=prizes.get(n)||0
+   if(n===500)awards.push('Adventure Master')
+  }
+ }
+ return {...progress,coins:(progress.coins||0)+coins,[key]:{open:Math.min(month?50:500,Math.max(prev.open,n+1)),stars,awards}}
+}
+return {configure,complete}
+
+})();
+// END GENERATED LEVEL MODULE
+const adventurePuzzle=levelModule.configure({seeded,rectangle,colors});
+function adventureState(raw){
+ const a=raw&&typeof raw==='object'?raw:{}, stars={};
+ let open=1;
+ for(let n=1;n<=500;n++){
+  const v=a.stars?.[n];if(!Number.isInteger(v)||v<1||v>3)break;
+  stars[n]=v;open=Math.min(500,n+1)
+ }
+ const live=a.live,valid=live&&Number.isInteger(live.n)&&live.n>=1&&live.n<=open&&Array.isArray(live.log)&&live.log.length<=16&&live.log.every(step=>Array.isArray(step)&&step.length===3&&step.every(Number.isInteger));
+ return {open,stars,awards:stars[500]?['Adventure Master']:[],live:valid?{n:live.n,log:live.log}:null}
+}
+function adventureStart(n){
+ const level=adventurePuzzle(n), data=eventStart('A'+n),r=data.run;
+ r.board=level.board.map(row=>row.slice());r.limit=level.limit;r.pieces=level.deck.slice(0,3);r.selected=r.pieces.findIndex(p=>canPlace(r.board,p));
+ return {level,data}
+}
+function adventureStep(data,level,i,y,x){
+ const r=data.run,m=eventStep(data,i,y,x);if(!m)return null;
+ if(r.moves%3===0&&r.moves<r.limit){
+  r.pieces=level.deck.slice(r.moves,r.moves+3);r.selected=r.pieces.findIndex(p=>canPlace(r.board,p))
+ }
+ if(r.lines>=level.count||r.moves>=r.limit)r.selected=-1;
+ m.end=r.selected<0;return m
+}
+function adventureSettlement(state,coins,level,r){
+ const a=adventureState(state);
+ if(r.lines<level.count||r.moves>level.limit)return {state:{...a,live:null},coins,won:false,reward:0};
+ const result=levelModule.complete({adventure:a,coins:0},level,r.lines,r.moves);
+ return {state:{...result.adventure,live:null},coins:coins+result.coins,won:true,reward:result.coins}
+}
+
 let audio;
 function feedback(lines){if(lines&&s.vibration&&navigator.vibrate)navigator.vibrate(35);if(!s.sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=lines?440+lines*100:330;g.gain.setValueAtTime(.06,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.2)}catch(e){}}
 let musicCtx=null,musicTimer=null;
@@ -883,7 +972,7 @@ function load(){
   }
   return normalize({coins:1000,gifts:{bomb:1,erase:1,swap:1}},false);
 }
-let mainState=null;let s=load();
+let mainState=null,activeAdventure=null;let s=load();
 
 let rankPending=0;
 function queueSave(){
@@ -918,7 +1007,7 @@ function closeTop(){const d=topDialog();if(d)d.close()}
 function closeAll(){for(const d of document.querySelectorAll('dialog[open]'))d.close()}
 for(const d of document.querySelectorAll('dialog')){
   if(d.id==='changed'){d.oncancel=e=>e.preventDefault();continue}
-  if(d.id==='eventEnd'){d.oncancel=e=>{e.preventDefault();exitEvent()};continue}
+  if(d.id==='eventEnd'||d.id==='adventureEnd'){d.oncancel=e=>{e.preventDefault();exitEvent()};continue}
   if(d.id==='result'){d.oncancel=e=>{e.preventDefault();endRound(false)};continue}
   let x=document.createElement('button');x.className='x';x.ariaLabel='Schließen';x.textContent='×';x.onclick=()=>d.close();d.append(x);
   function outside(e){let b=d.getBoundingClientRect();return e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom}
@@ -1083,7 +1172,7 @@ function options(){
 }
 function homeInfo(){
   if(mainState)return;
-  refreshTasks(s);txt('homeBest',fmt(s.best));
+  refreshTasks(s);txt('homeBest',fmt(s.best));txt('adventureCount',Object.keys(s.adventure.stars).length+' / 500');
   $('challengeGoal').hidden=!goal;
   if(goal)txt('challengeGoal','Schaffst du mehr als '+fmt(goal)+' Punkte?');
   const now=new Date(),yesterday=new Date(now);yesterday.setDate(yesterday.getDate()-1);const today=businessDay(now);if(s.visitDate!==today){s.visitCount=s.visitDate===businessDay(yesterday)?s.visitCount+1:1;s.visitDate=today;save()}txt('giftCount',s.visitCount);
@@ -1281,7 +1370,7 @@ function renderPieces(){
     t.piece=p;t.skin=s.theme;t.disabled=!p;t.replaceChildren();
     t.lift=p?pieceGrid(p,'var(--liftSize)','ghost'):null;
     t.ariaLabel='Figur '+(i+1)+(p?', '+p.cells.length+(p.cells.length===1?' Block':' Blöcke'):', gesetzt');
-    if(p){const long=p.cells.some(([y,x])=>y===4||x===4);t.append(pieceGrid(p,long?'calc(var(--size) * .78)':'var(--size)','mini').g)}
+    if(p){const long=p.cells.some(([y,x])=>y>=4||x>=4);t.append(pieceGrid(p,long?'calc(var(--size) * .72)':'var(--size)','mini').g)}
   });
   Array.from(tray.children).forEach((b,j)=>b.setAttribute('aria-pressed',j===s.run.selected&&!!s.run.pieces[j]));
 }
@@ -1373,7 +1462,7 @@ function place(r,c){
     renderBoard();inventory();say('Bereich prüfen und Bombe zünden.');return;
   }
   const shape=s.run.pieces[s.run.selected],n=s.run.board.length;
-  const m=mainState?eventStep(s,s.run.selected,r,c):move(s,r,c);if(mainState)progressEvent();
+  const m=activeAdventure?adventureStep(s,activeAdventure.level,s.run.selected,r,c):mainState?eventStep(s,s.run.selected,r,c):move(s,r,c);if(mainState)progressEvent();
   if(!m){say('Hier passt die Figur nicht.');return}
   if(mainState)saveAttempt();else queueSave();
 
@@ -1640,6 +1729,57 @@ const ladder='https://shape-evolution-turnier52.bluecoin32768.chatgpt.site';
 let adKind='';
 const sideKey=KEY+'-events',memo=readObject(read(sideKey)?sideKey:read(FROM55+'-events')?FROM55+'-events':read(FROM54+'-events')?FROM54+'-events':FROM53+'-events');
 function remember(){write(sideKey,JSON.stringify(memo))}
+function openAdventure(){
+ if(mainState||stale)return;
+ const a=s.adventure,stars=Object.values(a.stars).reduce((sum,n)=>sum+n,0);
+ txt('adventureSummary',Object.keys(a.stars).length+' / 500 Level · ★ '+stars+' / 1500');
+ const target=a.live?.n||a.open;
+ txt('adventureContinue',(a.live?'Fortsetzen · Level ':'Level ')+target);
+ $('adventureContinue').onclick=()=>startAdventure(target,true);
+ const box=$('adventureLevels');box.replaceChildren();
+ const bands=[25,100,200,300,400,475,500];let stage=0;
+ for(let i=1;i<=500;i++){
+  if(i===1||i===bands[stage]+1){if(i!==1)stage++;const h=document.createElement('h3');h.textContent='Bereich '+(stage+1);box.append(h)}
+  const b=document.createElement('button'),label=document.createElement('span'),rating=document.createElement('small');label.textContent=i;rating.textContent=a.stars[i]?'★'.repeat(a.stars[i]):i>a.open?'🔒':'—';b.append(label,rating);
+  b.disabled=i>a.open;b.onclick=()=>startAdventure(i,true);box.append(b)
+ }
+ show('adventureMenu');
+ const current=box.querySelectorAll('button')[target-1];if(current)box.scrollTop=Math.max(0,current.offsetTop-box.offsetTop-100)
+}
+function startAdventure(n,resume=false){
+ if(mainState||stale||!Number.isInteger(n)||n<1||n>s.adventure.open)return;
+ let {level,data}=adventureStart(n);
+ const saved=s.adventure.live;
+ if(resume&&saved?.n===n){
+  for(const step of saved.log){if(!adventureStep(data,level,...step)){({level,data}=adventureStart(n));break}}
+ }else if(saved&&saved.n!==n&&!confirm('Gespeicherten Abenteuer-Versuch durch dieses Level ersetzen?'))return;
+ flushSave();mainState=s;activeAdventure={level,outcome:null};s={...mainState,...data,gifts:{}};
+ document.body.classList.add('competing');startPlay();if(activeAdventure)progressEvent()
+}
+function saveAdventure(){
+ const a=activeAdventure,r=s.run,base=mainState;if(!a||!base||stale||a.outcome)return;
+ const prior=base.adventure,coins=base.coins;
+ if(r.selected<0){
+  const result=adventureSettlement(prior,coins,a.level,r);
+  base.adventure=result.state;base.coins=result.coins;
+  if(write(KEY,JSON.stringify(base)))a.outcome=result;
+  else{base.adventure=prior;base.coins=coins}
+ }else{
+  base.adventure={...prior,live:{n:a.level.n,log:r.log.map(step=>step.slice())}};
+  if(!write(KEY,JSON.stringify(base)))base.adventure=prior
+ }
+}
+function adventureOver(){
+ stopMusic();saveAdventure();
+ const {level,outcome}=activeAdventure,r=s.run;
+ txt('adventureTitle',outcome?.won?'Level '+level.n+' geschafft!':outcome?'Level nicht geschafft':'Speichern fehlgeschlagen');
+ txt('adventureStars',outcome?.won?'★'.repeat(outcome.state.stars[level.n]):'☆☆☆');
+ txt('adventureResult',r.lines+' / '+level.count+' Linien · '+r.moves+' / '+level.limit+' Züge'+(outcome?.reward?' · +'+outcome.reward+' Münzen':''));
+ const next=outcome?.won&&level.n<500?level.n+1:level.n;
+ txt('adventureNext',next!==level.n?'Nächstes Level':'Noch einmal');
+ $('adventureNext').onclick=()=>{exitEvent();startAdventure(next,false)};
+ show('adventureEnd')
+}
 function hub(){
  for(const mode of ['D','W']){
   const event=memo[mode],best=event?.code===period(mode)?num(event.score):0;
@@ -1668,6 +1808,7 @@ function startEvent(mode){
 }
 function saveAttempt(){
  if(stale||!mainState)return;
+ if(activeAdventure){saveAdventure();return}
  const r=s.run,m=r.code[0],key='live'+m;
  if(r.code!==period(m))return;
  if(r.selected<0){
@@ -1678,6 +1819,7 @@ function saveAttempt(){
 }
 function progressEvent(){
  const r=s.run;
+ if(activeAdventure){const l=activeAdventure.level;txt('eventTitle','Level '+l.n);txt('medals',r.lines+' / '+l.count+' Linien');txt('eventLeft',r.moves+' / '+r.limit+' Züge');$('eventProgress').max=l.count;$('eventProgress').value=Math.min(l.count,r.lines);return}
  txt('eventTitle',r.code[0]==='D'?'Tagessprint':'Wochenturnier');
  txt('eventLeft',r.moves+' / '+r.limit+' Züge');
  $('eventProgress').max=r.limit;$('eventProgress').value=r.moves;
@@ -1686,9 +1828,10 @@ function progressEvent(){
 function medal(n){return n>=50000?'★★★':n>=20000?'★★☆':n>=5000?'★☆☆':'☆☆☆'}
 function exitEvent(){
  if(!mainState)return;
- s=mainState;mainState=null;document.body.classList.remove('competing');showHome()
+ s=mainState;mainState=null;activeAdventure=null;document.body.classList.remove('competing');showHome()
 }
 function eventOver(){
+ if(activeAdventure){adventureOver();return}
  const r=s.run,mode=r.code[0];
  stopMusic();saveAttempt();
  const valid=period(mode)===r.code;
@@ -1788,14 +1931,14 @@ function shareChallenge(score){
   for(let j=0;j<2;j++)if((i+j)%3){ctx.fillRect(x+j*49,y,42,42);ctx.fillRect(x+j*49,y+47,42,32)}
  }
  const line=(t,y,size,color)=>{ctx.fillStyle=color;ctx.textAlign='center';ctx.font='900 '+size+'px system-ui';ctx.fillText(t,480,y,660)};
- line('SHAPE EVOLUTION',138,51,'#9ff4ff');line(title55(level55(score)),234,42,'#ffdc70');line(fmt(score),382,124,'white');line(translate('Punkte'),445,35,'white');
+ line('SHAPEX',138,51,'#9ff4ff');line(title55(level55(score)),234,42,'#ffdc70');line(fmt(score),382,124,'white');line(translate('Punkte'),445,35,'white');
  line(lang==='de'?'Schaffst du mehr?':lang==='sq'?'A mund të bësh më shumë?':'Can you beat this?',550,36,'#9ff4ff');
- const text='Shape Evolution · '+fmt(score)+' · '+title55(level55(score));
+ const text='ShapeX · '+fmt(score)+' · '+title55(level55(score));
  $('cardSave').href=canvas.toDataURL();
- let file;canvas.toBlob(blob=>{if(blob&&window.File)file=new File([blob],'Shape-Evolution.png',{type:'image/png'})});
+ let file;canvas.toBlob(blob=>{if(blob&&window.File)file=new File([blob],'ShapeX.png',{type:'image/png'})});
  $('cardSend').onclick=async()=>{
   if(navigator.share)try{
-   const payload={title:'Shape Evolution',text,url:url.href};
+   const payload={title:'ShapeX',text,url:url.href};
    if(file&&navigator.canShare?.({files:[file]}))payload.files=[file];
    await navigator.share(payload);return
   }catch(e){if(e.name==='AbortError')return}
