@@ -347,6 +347,21 @@ body.light #board{--empty:#415575;--well:#233657}
 #card55{width:100%;border-radius:18px}
 #board button.target{outline:2px solid #ffd773;outline-offset:-2px}
  .adventureLaunch b{margin-left:auto;color:var(--yellow);font-size:.85rem}.levelGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-height:35dvh;overflow:auto;padding:6px}.levelGrid button{min-height:50px;background:var(--glass);border:1px solid var(--line);display:grid;place-content:center;gap:3px}.levelGrid button:disabled{opacity:.4}.levelGrid small{font-size:.68rem;color:var(--yellow)}.levelGrid h3{grid-column:1/-1;margin:12px 0 4px}.adventureLaunch{min-height:45px}
+
+#startScreen nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding-top:5px}
+#startScreen nav button{font-size:clamp(.57rem,2.55vw,.78rem);min-height:55px;overflow-wrap:anywhere;gap:4px;padding:7px 1px}
+#startScreen nav button[aria-current=page]{background:var(--panel);border-color:var(--accent);color:var(--accent)}
+#startScreen nav .art{width:25px;height:25px}
+.homeActions{display:grid;grid-template-columns:1fr;gap:8px;width:100%}
+.homeActions .soft{position:relative;min-height:44px;font-size:.87rem;padding:6px}
+.homeActions .art,.togetherLaunch .art{width:23px;height:23px}
+.homeActions #giftCount{position:static;padding:0 3px;background:none}
+.togetherLaunch{justify-content:flex-start;opacity:.65;font-size:.9rem;gap:7px;min-height:44px}
+.togetherLaunch small{margin-left:auto;color:var(--muted);font-size:.67rem;text-align:right}
+#tasksMenu .missions{border:none;padding:0;background:none;box-shadow:none}
+#tasksMenu .missions button{padding:12px 0}
+#levelAwards{white-space:normal;color:var(--yellow);font-size:.85rem}
+@media(max-height:740px){#startScreen .homeContent{gap:7px}#startScreen h1 svg{max-height:12dvh}.homeActions .soft,.adventureLaunch,.togetherLaunch{min-height:42px}#startScreen nav button{min-height:48px}}
 </style></head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -382,12 +397,10 @@ body.light #board{--empty:#415575;--well:#233657}
 <button class="primary" id="playBtn" onclick="startPlay()"><svg aria-hidden="true" class="art play"><use href="#play"/></svg><span id="startLabel">Neues Spiel</span><small id="savedScore" hidden></small></button>
 <button class="new" id="newBtn" onclick="newGame()" hidden>Neues Spiel</button>
 </div>
-<button class="soft adventureLaunch" onclick="openAdventure()"><svg class="art"><use href="#cup"/></svg><span>Abenteuer</span><b id="adventureCount"></b></button><button id="leagueBtn" onclick="hub()"><svg class="art cup"><use href="#cup"/></svg><span>Wettbewerbe &amp; Erfolge</span><strong>›</strong></button><div class="missions">
-<button onclick="taskOpen('day')" id="today"><svg aria-hidden="true" class="art dayIcon"><use href="#dayIcon"/></svg><span class="task"><span>Tagesaufgabe <b id="dayCount"></b></span><progress id="dayBar" aria-label="Tagesaufgabe"></progress></span></button>
-<button onclick="taskOpen('week')" id="weekly"><svg aria-hidden="true" class="art cup"><use href="#cup"/></svg><span class="task"><span>Wochen-Challenge <b id="weekCount"></b></span><progress id="weekBar" aria-label="Wochen-Challenge"></progress></span></button>
-<button onclick="taskOpen('month')" id="monthly"><svg aria-hidden="true" class="art moon"><use href="#moon"/></svg><span class="task"><span>Monats-Challenge <b id="monthCount"></b></span><progress id="monthBar" aria-label="Monats-Challenge"></progress></span></button>
-</div>
-<nav><button onclick="openAlbum()"><svg aria-hidden="true" class="art palette"><use href="#palette"/></svg>Designs</button><button onclick="shopOpen()"><svg aria-hidden="true" class="art bag"><use href="#bag"/></svg>Shop</button><button id="giftBtn" onclick="giftOpen()"><svg aria-hidden="true" class="art gift"><use href="#gift"/></svg>Geschenk <b id="giftCount">0</b></button></nav>
+<button class="soft adventureLaunch" onclick="openAdventure()"><svg class="art"><use href="#cup"/></svg><span>Abenteuer</span><b id="adventureCount"></b></button><button class="soft adventureLaunch" id="monthlyLaunch" onclick="openAdventure(monthlyKey())"><svg class="art"><use href="#moon"/></svg><span>Monats-Event</span><b id="monthlyEventCount"></b></button>
+<button class="soft togetherLaunch" disabled aria-disabled="true"><svg class="art"><use href="#user"/></svg><span>Shape Together</span><small>In Entwicklung · online</small></button>
+<div class="homeActions"><button class="soft" id="giftBtn" onclick="giftOpen()"><svg aria-hidden="true" class="art"><use href="#gift"/></svg>Geschenk <b id="giftCount">0</b></button></div>
+<nav aria-label="Hauptbereiche"><button onclick="showHome()" aria-current="page"><svg class="art"><use href="#play"/></svg>Spielen</button><button onclick="hub()"><svg class="art"><use href="#cup"/></svg>Wettbewerbe</button><button onclick="openTasks()"><svg class="art"><use href="#dayIcon"/></svg>Aufgaben</button><button onclick="openAlbum()"><svg class="art"><use href="#palette"/></svg>Designs</button><button onclick="shopOpen()"><svg class="art"><use href="#bag"/></svg>Shop</button></nav>
 </div></section>
 <main id="gameScreen" class="screen" hidden>
 <header><button class="icon" aria-label="Hauptmenü" onclick="showHome()"><svg aria-hidden="true" class="art home"><use href="#home"/></svg></button><svg class="gameLogo" viewBox="0 0 390 115" aria-label="ShapeX"><g transform="translate(17 25) skewX(-8)"><use href="#shapexMark"/></g></svg><div class="tools"><button class="icon" onclick="shopOpen()" aria-label="Shop"><svg aria-hidden="true" class="art bag"><use href="#bag"/></svg></button><button class="icon" aria-label="Einstellungen" onclick="show('settings')"><svg aria-hidden="true" class="art gear"><use href="#gear"/></svg></button></div></header>
@@ -429,8 +442,13 @@ body.light #board{--empty:#415575;--well:#233657}
 <button class="soft" onclick="openCountry()" id="rankSettings">Meine Region wählen</button>
 </dialog>
 
-<dialog id="adventureMenu"><h2>Abenteuer</h2><p id="adventureSummary"></p><button class="primary" id="adventureContinue"></button><div id="adventureLevels" class="levelGrid"></div><button class="soft" onclick="closeTop()">Schließen</button></dialog>
-<dialog id="adventureEnd"><h2 id="adventureTitle"></h2><strong class="big" id="adventureStars"></strong><p id="adventureResult"></p><button class="primary" id="adventureNext"></button><button class="soft" onclick="exitEvent();openAdventure()">Levelübersicht</button></dialog>
+<dialog id="tasksMenu"><h2>Aufgaben</h2><div class="missions">
+<button onclick="taskOpen('day')" id="today"><svg aria-hidden="true" class="art dayIcon"><use href="#dayIcon"/></svg><span class="task"><span>Tagesaufgabe <b id="dayCount"></b></span><progress id="dayBar" aria-label="Tagesaufgabe"></progress></span></button>
+<button onclick="taskOpen('week')" id="weekly"><svg aria-hidden="true" class="art cup"><use href="#cup"/></svg><span class="task"><span>Wochen-Challenge <b id="weekCount"></b></span><progress id="weekBar" aria-label="Wochen-Challenge"></progress></span></button>
+<button onclick="taskOpen('month')" id="monthly"><svg aria-hidden="true" class="art moon"><use href="#moon"/></svg><span class="task"><span>Monats-Challenge <b id="monthCount"></b></span><progress id="monthBar" aria-label="Monats-Challenge"></progress></span></button>
+</div><button class="soft" onclick="closeTop()">Schließen</button></dialog>
+<dialog id="adventureMenu"><h2 id="levelMenuTitle">Abenteuer</h2><p id="adventureSummary"></p><p id="levelAwards"></p><button class="primary" id="adventureContinue"></button><div id="adventureLevels" class="levelGrid"></div><button class="soft" onclick="closeTop()">Schließen</button></dialog>
+<dialog id="adventureEnd"><h2 id="adventureTitle"></h2><strong class="big" id="adventureStars"></strong><p id="adventureResult"></p><button class="primary" id="adventureNext"></button><button class="soft" id="levelOverview">Levelübersicht</button></dialog>
 <dialog id="hub"><h2>Wettbewerbe</h2><p>Alle starten mit denselben Figuren. Sammle möglichst viele Punkte, bevor die Züge ausgehen oder das Feld voll ist.</p>
 <section class="challenge"><small>☀ <span>Tagessprint</span> · 30 <span>Züge</span></small><b id="bestD"></b><button id="eventD" class="primary" onclick="startEvent('D')"></button><button id="uploadD" class="soft" onclick="askPost('D')">Tagesbestwert einreichen</button></section>
 <section class="challenge week"><small>♛ <span>Wochenturnier</span> · 60 <span>Züge</span></small><b id="bestW"></b><button id="eventW" class="primary" onclick="startEvent('W')"></button><button id="uploadW" class="soft" onclick="askPost('W')">Wochenbestwert einreichen</button></section>
@@ -727,7 +745,7 @@ function normalize(raw,legacy,now=new Date()){
   const data={classic:num(a.classic),adDay:String(a.adDay||""),adUses:num(a.adUses),version:56,vip:!!a.vip,ads:{rotate:a.ads?.rotate||'',gift:a.ads?.gift||''},extras:Array.isArray(a.extras)?a.extras.filter(k=>['prism52','sun52','polar52'].includes(k)):[],best:Math.max(num(a.best),num(run?.score),num(a.score)),run,
     playerName:String(a.playerName||'').slice(0,24),theme,champion,pro,
     coins:(a.coins==null?150:num(a.coins))+30*num(a.gifts?.peek),gifts:{peek:0,wipe:num(a.gifts?.wipe),erase:num(a.gifts?.erase),rotate:num(a.gifts?.rotate),bomb:num(a.gifts?.bomb),swap:num(a.gifts?.swap),undo:num(a.gifts?.undo)},
-    light:!!a.light,sound:!!a.sound,vibration:!!a.vibration,music:!!a.music,effects:a.effects!==false,skyMotion:a.skyMotion!==false,adventure:adventureState(a.adventure),
+    light:!!a.light,sound:!!a.sound,vibration:!!a.vibration,music:!!a.music,effects:a.effects!==false,skyMotion:a.skyMotion!==false,adventure:adventureState(a.adventure),monthlyEvents:monthlyState(a.monthlyEvents),
     visitDate:String(a.visitDate||a.loginDate||""),visitCount:num(a.visitCount??a.loginCount),loginDate:String(a.loginDate||''),loginCount:num(a.loginCount),lastGift:String(a.lastGift||''),
     stats:{perfect:num(a.stats?.perfect),streak:num(a.stats?.streak),points:num(a.stats?.points),count:num(a.stats?.count),seconds:num(a.stats?.seconds),rounds:num(a.stats?.rounds),lines:num(a.stats?.lines),combo:num(a.stats?.combo),moves:num(a.stats?.moves)},
     bonusDate:String(a.bonusDate||""),day:legacy?null:a.day,week:legacy?null:a.week,month:legacy?null:a.month};
@@ -915,18 +933,27 @@ return {configure,complete}
 })();
 // END GENERATED LEVEL MODULE
 const adventurePuzzle=levelModule.configure({seeded,rectangle,colors});
-function adventureState(raw){
+function monthlyKey(date=new Date()){return period('D',date).slice(1,8)}
+function levelState(raw,month=''){
+ const max=month?50:500;
  const a=raw&&typeof raw==='object'?raw:{}, stars={};
  let open=1;
- for(let n=1;n<=500;n++){
+ for(let n=1;n<=max;n++){
   const v=a.stars?.[n];if(!Number.isInteger(v)||v<1||v>3)break;
-  stars[n]=v;open=Math.min(500,n+1)
+  stars[n]=v;open=Math.min(max,n+1)
  }
  const live=a.live,valid=live&&Number.isInteger(live.n)&&live.n>=1&&live.n<=open&&Array.isArray(live.log)&&live.log.length<=16&&live.log.every(step=>Array.isArray(step)&&step.length===3&&step.every(Number.isInteger));
- return {open,stars,awards:stars[500]?['Adventure Master']:[],live:valid?{n:live.n,log:live.log}:null}
+ const awards=month?[10,25,40,50].filter(n=>stars[n]).map(n=>({10:'Fortschritt',25:'Silber',40:'Gold',50:'Monthly Edition '+month})[n]):stars[500]?['Adventure Master']:[];
+ return {open,stars,awards,live:valid?{n:live.n,log:live.log}:null}
 }
-function adventureStart(n){
- const level=adventurePuzzle(n), data=eventStart('A'+n),r=data.run;
+function adventureState(raw){return levelState(raw)}
+function monthlyState(raw){
+ const result={};if(!raw||typeof raw!=='object'||Array.isArray(raw))return result;
+ for(const [key,value] of Object.entries(raw))if(/^\d{4}-(0[1-9]|1[0-2])$/.test(key))result[key]=levelState(value,key);
+ return result
+}
+function adventureStart(n,month=''){
+ const level=adventurePuzzle(n,month), data=eventStart((month?'M'+month+'-':'A')+n),r=data.run;
  r.board=level.board.map(row=>row.slice());r.limit=level.limit;r.pieces=level.deck.slice(0,3);r.selected=r.pieces.findIndex(p=>canPlace(r.board,p));
  return {level,data}
 }
@@ -939,10 +966,10 @@ function adventureStep(data,level,i,y,x){
  m.end=r.selected<0;return m
 }
 function adventureSettlement(state,coins,level,r){
- const a=adventureState(state);
- if(r.lines<level.count||r.moves>level.limit)return {state:{...a,live:null},coins,won:false,reward:0};
- const result=levelModule.complete({adventure:a,coins:0},level,r.lines,r.moves);
- return {state:{...result.adventure,live:null},coins:coins+result.coins,won:true,reward:result.coins}
+ const key=level.month||'adventure',a=levelState(state,level.month);
+ if(r.lines<level.count||r.moves>level.limit||r.moves<1||level.n>a.open)return {state:{...a,live:null},coins,won:false,reward:0};
+ const result=levelModule.complete({[key]:a,coins:0},level,r.lines,r.moves);
+ return {state:{...result[key],live:null},coins:coins+result.coins,won:true,reward:result.coins}
 }
 
 let audio;
@@ -1172,7 +1199,7 @@ function options(){
 }
 function homeInfo(){
   if(mainState)return;
-  refreshTasks(s);txt('homeBest',fmt(s.best));txt('adventureCount',Object.keys(s.adventure.stars).length+' / 500');
+  refreshTasks(s);txt('homeBest',fmt(s.best));txt('adventureCount',Object.keys(s.adventure.stars).length+' / 500');txt('monthlyEventCount',Object.keys(s.monthlyEvents[monthlyKey()]?.stars||{}).length+' / 50');
   $('challengeGoal').hidden=!goal;
   if(goal)txt('challengeGoal','Schaffst du mehr als '+fmt(goal)+' Punkte?');
   const now=new Date(),yesterday=new Date(now);yesterday.setDate(yesterday.getDate()-1);const today=businessDay(now);if(s.visitDate!==today){s.visitCount=s.visitDate===businessDay(yesterday)?s.visitCount+1:1;s.visitDate=today;save()}txt('giftCount',s.visitCount);
@@ -1451,6 +1478,7 @@ function celebrate(m){
 }
 function place(r,c){
   if(stale||!s.run||s.run.selected<0||$('gameScreen').hidden||document.querySelector('dialog[open]'))return;
+  if(activeAdventure?.level.month&&activeAdventure.level.month!==monthlyKey()){s.run.selected=-1;adventureOver();return}
   if(bomb){
     if(bomb.single){
       const b=s.run.board;
@@ -1729,55 +1757,65 @@ const ladder='https://shape-evolution-turnier52.bluecoin32768.chatgpt.site';
 let adKind='';
 const sideKey=KEY+'-events',memo=readObject(read(sideKey)?sideKey:read(FROM55+'-events')?FROM55+'-events':read(FROM54+'-events')?FROM54+'-events':FROM53+'-events');
 function remember(){write(sideKey,JSON.stringify(memo))}
-function openAdventure(){
+function openTasks(){if(mainState||stale)return;homeInfo();show('tasksMenu')}
+function getLevelState(base,month=''){return month?base.monthlyEvents[month]||levelState(null,month):base.adventure}
+function setLevelState(base,month,value){if(month)base.monthlyEvents={...base.monthlyEvents,[month]:value};else base.adventure=value}
+function openAdventure(month=''){
  if(mainState||stale)return;
- const a=s.adventure,stars=Object.values(a.stars).reduce((sum,n)=>sum+n,0);
- txt('adventureSummary',Object.keys(a.stars).length+' / 500 Level · ★ '+stars+' / 1500');
+ if(month&&month!==monthlyKey())month=monthlyKey();
+ const a=getLevelState(s,month),max=month?50:500,stars=Object.values(a.stars).reduce((sum,n)=>sum+n,0);
+ txt('levelMenuTitle',month?'Monats-Event · '+month:'Abenteuer');
+ txt('adventureSummary',Object.keys(a.stars).length+' / '+max+' Level · ★ '+stars+' / '+max*3);
+ txt('levelAwards',month?'Abzeichen: '+(a.awards.join(' · ')||'—')+' · Lokaler Test, keine Online-Auszahlung':a.awards.join(' · '));
  const target=a.live?.n||a.open;
  txt('adventureContinue',(a.live?'Fortsetzen · Level ':'Level ')+target);
- $('adventureContinue').onclick=()=>startAdventure(target,true);
+ $('adventureContinue').onclick=()=>startAdventure(target,true,month);
  const box=$('adventureLevels');box.replaceChildren();
- const bands=[25,100,200,300,400,475,500];let stage=0;
- for(let i=1;i<=500;i++){
+ const bands=month?[2,10,20,30,40,47,50]:[25,100,200,300,400,475,500];let stage=0;
+ for(let i=1;i<=max;i++){
   if(i===1||i===bands[stage]+1){if(i!==1)stage++;const h=document.createElement('h3');h.textContent='Bereich '+(stage+1);box.append(h)}
   const b=document.createElement('button'),label=document.createElement('span'),rating=document.createElement('small');label.textContent=i;rating.textContent=a.stars[i]?'★'.repeat(a.stars[i]):i>a.open?'🔒':'—';b.append(label,rating);
-  b.disabled=i>a.open;b.onclick=()=>startAdventure(i,true);box.append(b)
+  b.disabled=i>a.open;b.onclick=()=>startAdventure(i,true,month);box.append(b)
  }
  show('adventureMenu');
  const current=box.querySelectorAll('button')[target-1];if(current)box.scrollTop=Math.max(0,current.offsetTop-box.offsetTop-100)
 }
-function startAdventure(n,resume=false){
- if(mainState||stale||!Number.isInteger(n)||n<1||n>s.adventure.open)return;
- let {level,data}=adventureStart(n);
- const saved=s.adventure.live;
+function startAdventure(n,resume=false,month=''){
+ if(mainState||stale||!Number.isInteger(n)||n<1)return;
+ if(month&&month!==monthlyKey()){openAdventure(monthlyKey());return}
+ const a=getLevelState(s,month);if(n>a.open)return;
+ let {level,data}=adventureStart(n,month);
+ const saved=a.live;
  if(resume&&saved?.n===n){
-  for(const step of saved.log){if(!adventureStep(data,level,...step)){({level,data}=adventureStart(n));break}}
- }else if(saved&&saved.n!==n&&!confirm('Gespeicherten Abenteuer-Versuch durch dieses Level ersetzen?'))return;
+  for(const step of saved.log){if(!adventureStep(data,level,...step)){({level,data}=adventureStart(n,month));break}}
+ }else if(saved&&saved.n!==n&&!confirm('Gespeicherten Levelversuch ersetzen?'))return;
  flushSave();mainState=s;activeAdventure={level,outcome:null};s={...mainState,...data,gifts:{}};
  document.body.classList.add('competing');startPlay();if(activeAdventure)progressEvent()
 }
 function saveAdventure(){
  const a=activeAdventure,r=s.run,base=mainState;if(!a||!base||stale||a.outcome)return;
- const prior=base.adventure,coins=base.coins;
+ const month=a.level.month,prior=getLevelState(base,month),coins=base.coins,oldMonthly=base.monthlyEvents;
+ if(month&&month!==monthlyKey()){a.outcome={expired:true,won:false,reward:0};r.selected=-1;return}
  if(r.selected<0){
   const result=adventureSettlement(prior,coins,a.level,r);
-  base.adventure=result.state;base.coins=result.coins;
+  setLevelState(base,month,result.state);base.coins=result.coins;
   if(write(KEY,JSON.stringify(base)))a.outcome=result;
-  else{base.adventure=prior;base.coins=coins}
+  else{base.adventure=month?base.adventure:prior;base.monthlyEvents=oldMonthly;base.coins=coins}
  }else{
-  base.adventure={...prior,live:{n:a.level.n,log:r.log.map(step=>step.slice())}};
-  if(!write(KEY,JSON.stringify(base)))base.adventure=prior
+  setLevelState(base,month,{...prior,live:{n:a.level.n,log:r.log.map(step=>step.slice())}});
+  if(!write(KEY,JSON.stringify(base))){base.adventure=month?base.adventure:prior;base.monthlyEvents=oldMonthly}
  }
 }
 function adventureOver(){
  stopMusic();saveAdventure();
- const {level,outcome}=activeAdventure,r=s.run;
- txt('adventureTitle',outcome?.won?'Level '+level.n+' geschafft!':outcome?'Level nicht geschafft':'Speichern fehlgeschlagen');
+ const {level,outcome}=activeAdventure,r=s.run,month=level.month,max=month?50:500;
+ txt('adventureTitle',outcome?.expired?'Monats-Event beendet':outcome?.won?'Level '+level.n+' geschafft!':outcome?'Level nicht geschafft':'Speichern fehlgeschlagen');
  txt('adventureStars',outcome?.won?'★'.repeat(outcome.state.stars[level.n]):'☆☆☆');
  txt('adventureResult',r.lines+' / '+level.count+' Linien · '+r.moves+' / '+level.limit+' Züge'+(outcome?.reward?' · +'+outcome.reward+' Münzen':''));
- const next=outcome?.won&&level.n<500?level.n+1:level.n;
- txt('adventureNext',next!==level.n?'Nächstes Level':'Noch einmal');
- $('adventureNext').onclick=()=>{exitEvent();startAdventure(next,false)};
+ const next=outcome?.won&&level.n<max?level.n+1:level.n;
+ txt('adventureNext',outcome?.expired?'Aktuelles Event':next!==level.n?'Nächstes Level':'Noch einmal');
+ $('adventureNext').onclick=()=>{exitEvent();if(outcome?.expired)openAdventure(monthlyKey());else startAdventure(next,false,month)};
+ $('levelOverview').onclick=()=>{exitEvent();openAdventure(month?monthlyKey():'')};
  show('adventureEnd')
 }
 function hub(){
@@ -1988,6 +2026,17 @@ function setLanguage(value){
  else homeInfo();
  $('rules').querySelector('article').replaceWith(originalRules.cloneNode(true));
   const phrases=`Blitz|Lightning|Rrufe
+Abenteuer|Adventure|Aventurë
+Monats-Event|Monthly event|Ngjarja mujore
+Aufgaben|Tasks|Detyrat
+Spielen|Play|Luaj
+In Entwicklung · online|In development · online|Në zhvillim · online
+Levelübersicht|Level selection|Nivelet
+Nächstes Level|Next level|Niveli tjetër
+Monats-Event beendet|Monthly event ended|Ngjarja mujore përfundoi
+Aktuelles Event|Current event|Ngjarja aktuale
+Level nicht geschafft|Level not completed|Niveli nuk u përfundua
+Speichern fehlgeschlagen|Saving failed|Ruajtja dështoi
 
 Ø Punkte|Average score|Pikët mesatare
 Beste Serie|Best combo|Seria më e mirë
