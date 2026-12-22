@@ -8,7 +8,7 @@ const server=http.createServer((req,res)=>{
  res.end(fs.readFileSync(__dirname+path))
 })
 server.listen(0,'127.0.0.1',async()=>{
- const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox']})
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM||chromium.executablePath()})
  try{
  const ctx=await browser.newContext({viewport:{width:390,height:844},locale:'de-DE'})
  const p=await ctx.newPage(),errors=[]
@@ -58,7 +58,7 @@ server.listen(0,'127.0.0.1',async()=>{
  await ctx.setOffline(true);await p.reload()
  assert.equal(await p.evaluate(()=>JSON.stringify([s.run.board,s.run.score,s.coins,s.gifts])),before)
  await ctx.setOffline(false)
- await p.evaluate(()=>{localStorage.removeItem(KEY);localStorage.setItem(FROM55,JSON.stringify({version:55,best:1600000,coins:0,run:s.run,gifts:{undo:4},extras:['prism52']}))})
+ await p.evaluate(()=>{stale=true;localStorage.removeItem(KEY);localStorage.setItem(FROM55,JSON.stringify({version:55,best:1600000,coins:0,run:s.run,gifts:{undo:4},extras:['prism52']}))})
  await p.reload()
  assert(await p.evaluate(()=>s.best===1600000&&s.coins===0&&s.gifts.undo===4&&s.extras.includes('prism52')&&s.run.assisted&&JSON.parse(read(FROM55)).version===55))
  await p.setViewportSize({width:1280,height:800});await p.click('#playBtn')

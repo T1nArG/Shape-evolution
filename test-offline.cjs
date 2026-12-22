@@ -1,0 +1,5 @@
+const vm=require('vm'),assert=require('node:assert/strict'),fs=require('fs');
+const page='https://t1narg.github.io/Shape-evolution/demo55.html';
+let callbacks={},online=true,cache=new Map(),fetch=async req=>{if(!online)throw Error();return new Response('demo55')};
+vm.runInNewContext(fs.readFileSync(__dirname+'/offline-alpha.js','utf8'),{self:{location:new URL('./offline-alpha.js',page),addEventListener:(name,f)=>callbacks[name]=f,skipWaiting(){},clients:{claim(){}}},URL,Request,Response,fetch,caches:{open:async()=>({add:async req=>cache.set(req.url,await fetch(req)),match:key=>cache.get(key)?.clone(),put:(key,r)=>cache.set(key,r)})}});
+(async()=>{await new Promise(resolve=>callbacks.install({waitUntil:resolve}));online=false;const response=await new Promise(resolve=>callbacks.fetch({request:new Request(page+'?v=55'),respondWith:resolve}));assert.equal(await response.text(),'demo55');callbacks.fetch({request:new Request(page+'x'),respondWith:()=>assert.fail()});console.log('PASS offline navigation, cache scope')})()
