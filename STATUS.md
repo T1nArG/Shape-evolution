@@ -150,3 +150,13 @@ Für den gesamten Versuch genügt die Rückkehr zum unveränderten main oder ein
 | 11–12 | Erst nach ausdrücklicher Freigabe begrenzter Start, dann Auswertung und kontrollierte Vergleiche. | Reale Bindung, Stabilität und Wirtschaftlichkeit belegt. Keine automatischen Preisänderungen oder Marketingausgaben. |
 
 **Empfehlung:** Nur interne Weiterentwicklung. Keine Zusammenführung in main, keine öffentliche Testverteilung, keine Monetarisierung.
+
+## 6. Weiterentwicklung · 22.12.2026 · Abenteuer und Branding
+
+- ShapeX-Wortzeichen aus bestehender eigener Formensprache: gespiegeltes P, kontrastreiches Energie-X. Startansicht, Spielkopf, Teilkarten und Dateiname angepasst. Slogan, finale Farbpalette, Store-Medien und Markenfreigabe weiterhin offen.
+- Abenteuer-Auswahl mit sieben Bereichen und 500 sequenziell freischaltbaren Leveln, Ziel und Zuglimit im Spielfeld, Sterne, Wiederholung und Fortsetzen. Der Endlosspielstand bleibt separat. Abenteuer-Züge verwenden den vorhandenen Spielkern; kein Helfer, keine Werbung und keine Turniereinreichung in diesem Modus. Fortschritt, Versuch und Münzprämie stehen zusammen im Alpha-Spielstand. Beim Laden wird ein Versuch aus seiner Zugfolge rekonstruiert. Die lokale Prämienprüfung ist keine serverseitige Manipulationssicherung.
+- Levelbau aus levels.cjs in die HTML-Datei eingebettet, damit der bestehende Offline-Cache keine neue Abhängigkeit benötigt. sync-levels.cjs aktualisiert den generierten Abschnitt, test-adventure.cjs prüft Quellgleichheit. Keine unabhängige zweite Level-Engine. Monatslevel sind weiterhin nur als Modul getestet, noch nicht im Menü aktiv.
+- Effekte- und Bewegungseinstellungen werden nicht mehr pauschal beim Import aktiviert.
+- Erneut bestanden: test-core.cjs (10.000 Gruppen, 1.000 Runden, Hilfen und Turniervergleiche), test-levels.cjs (1.100 Lösungspfade), test-offline.cjs (simulierter Cache), test-adventure.cjs (500 Level über den integrierten Adventure-Step, 1.500 Sterne, 1.575 zusätzliche Coins, keine Doppelprämie, Rekonstruktion und Normalisierung). JavaScript-Syntax geprüft.
+- **Blocker:** Browserstart auch mit /usr/bin/chromium fehlgeschlagen, weil die ausführbare Chromium-Datei fehlt. Keine reale Bedien-, Layout-, Offline-, iOS- oder Android-Abnahme. Die neuen Abenteuertexte sind zunächst deutsch. Das veröffentlichte Alpha-Abbild bleibt bis zur Freigabe unverändert. Keine Änderung an Produktionsdaten, keine kostenpflichtigen Dienste.
+- Nächste Schritte: Browserabnahme, endgültiges Menü und Übersetzungen, Monatsmodus, Shop/Ökonomieregeln; anschließend Server und Together.
